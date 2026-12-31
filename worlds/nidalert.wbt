@@ -1,0 +1,198 @@
+#VRML_SIM R2025a utf8
+WorldInfo {
+  title "NidAlert - détection de nid-de-poule"
+  basicTimeStep 32
+  gravity 9.81
+}
+Viewpoint {
+  orientation 0.978 -0.208 0.018 1.24
+  position 4.7 4.4 4.2
+  description "Vue générale de la route et du véhicule"
+}
+TexturedBackground { }
+TexturedBackgroundLight { }
+DirectionalLight {
+  direction -0.3 -1 -0.4
+  intensity 1.2
+  castShadows TRUE
+}
+DEF ROAD_LEFT Solid {
+  translation 0 -0.1 1
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.16 0.18 0.20 roughness 0.95 }
+      geometry Box { size 3 0.2 8 }
+    }
+    Shape {
+      appearance PBRAppearance { baseColor 0.94 0.74 0.12 roughness 0.7 }
+      geometry Box { size 0.08 0.012 7.8 }
+    }
+  ]
+  name "Route - approche"
+  boundingObject Box { size 3 0.2 8 }
+}
+DEF ROAD_RIGHT Solid {
+  translation 0 -0.1 -8
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.16 0.18 0.20 roughness 0.95 }
+      geometry Box { size 3 0.2 8 }
+    }
+  ]
+  name "Route - après le trou"
+  boundingObject Box { size 3 0.2 8 }
+}
+DEF PIT_BOTTOM Solid {
+  translation 0 -0.48 -4.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.025 0.028 0.03 roughness 1 }
+      geometry Box { size 1.15 0.05 1 }
+    }
+  ]
+  name "Fond du nid-de-poule"
+  boundingObject Box { size 1.15 0.05 1 }
+}
+DEF PIT_EDGE_1 Solid {
+  translation -0.7 -0.18 -4.5
+  children [ Shape { appearance PBRAppearance { baseColor 0.42 0.27 0.12 roughness 1 } geometry Box { size 0.2 0.36 1.2 } } ]
+  name "Bord gauche du nid-de-poule"
+}
+DEF PIT_EDGE_2 Solid {
+  translation 0.7 -0.18 -4.5
+  children [ Shape { appearance PBRAppearance { baseColor 0.42 0.27 0.12 roughness 1 } geometry Box { size 0.2 0.36 1.2 } } ]
+  name "Bord droit du nid-de-poule"
+}
+DEF SIDE_LINE_1 Solid {
+  translation -1.42 0.03 -2.9
+  children [ Shape { appearance PBRAppearance { baseColor 0.82 0.84 0.86 } geometry Box { size 0.05 0.02 13.7 } } ]
+  name "Marquage de bord"
+}
+DEF SIDE_LINE_2 Solid {
+  translation 1.42 0.03 -2.9
+  children [ Shape { appearance PBRAppearance { baseColor 0.82 0.84 0.86 } geometry Box { size 0.05 0.02 13.7 } } ]
+  name "Marquage de bord"
+}
+Robot {
+  translation 0 0.24 4
+  name "Voiture NidAlert"
+  controller "nidalert_controller"
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.08 0.30 0.62 metalness 0.18 roughness 0.35 }
+      geometry Box { size 0.62 0.16 0.92 }
+    }
+    Transform {
+      translation 0 0.14 0.02
+      children [ Shape { appearance PBRAppearance { baseColor 0.55 0.78 0.92 transparency 0.22 roughness 0.25 } geometry Box { size 0.48 0.18 0.43 } } ]
+    }
+    Transform {
+      translation 0 0.245 0.02
+      children [ Shape { appearance PBRAppearance { baseColor 0.06 0.32 0.17 roughness 0.65 } geometry Box { size 0.25 0.025 0.20 } } ]
+    }
+    Transform {
+      translation 0 0.265 0.02
+      children [ Shape { appearance PBRAppearance { baseColor 0.05 0.07 0.08 metalness 0.2 } geometry Box { size 0.055 0.012 0.07 } } ]
+    }
+    Transform {
+      translation 0 0.23 0.28
+      children [ Shape { appearance PBRAppearance { baseColor 0.12 0.13 0.15 roughness 0.5 } geometry Box { size 0.30 0.12 0.20 } } ]
+    }
+    Transform {
+      translation 0 0.11 -0.29
+      children [ Shape { appearance PBRAppearance { baseColor 0.06 0.08 0.1 roughness 0.5 } geometry Box { size 0.25 0.08 0.17 } } ]
+    }
+    Transform {
+      translation 0 0.15 -0.51
+      rotation 0 1 0 1.5708
+      children [ Shape { appearance PBRAppearance { baseColor 0.13 0.14 0.15 metalness 0.25 } geometry Cylinder { radius 0.055 height 0.12 } } ]
+    }
+    Transform {
+      translation -0.065 0.09 -0.56
+      rotation 1 0 0 1.5708
+      children [ Shape { appearance PBRAppearance { baseColor 0.18 0.72 0.78 metalness 0.25 } geometry Cylinder { radius 0.038 height 0.018 } } ]
+    }
+    Transform {
+      translation 0.065 0.09 -0.56
+      rotation 1 0 0 1.5708
+      children [ Shape { appearance PBRAppearance { baseColor 0.18 0.72 0.78 metalness 0.25 } geometry Cylinder { radius 0.038 height 0.018 } } ]
+    }
+    Transform {
+      translation 0 0.02 -0.52
+      children [ Shape { appearance PBRAppearance { baseColor 0.95 0.15 0.04 emissiveColor 0.35 0.02 0.01 } geometry Box { size 0.12 0.035 0.025 } } ]
+    }
+    Transform {
+      translation -0.22 0.085 -0.45
+      children [ Shape { appearance PBRAppearance { baseColor 0.96 0.06 0.02 emissiveColor 0.6 0.01 0.005 } geometry Sphere { radius 0.035 } } ]
+    }
+    Transform {
+      translation 0.22 0.085 -0.45
+      children [ Shape { appearance PBRAppearance { baseColor 0.96 0.06 0.02 emissiveColor 0.6 0.01 0.005 } geometry Sphere { radius 0.035 } } ]
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters { axis 1 0 0 anchor -0.34 0.0 0.28 }
+      device [ RotationalMotor { name "left wheel motor" maxTorque 4 } PositionSensor { name "left wheel sensor" } ]
+      endPoint Solid {
+        translation -0.34 0 0.28
+        children [ Transform { rotation 0 0 1 1.5708 children [ Shape { appearance PBRAppearance { baseColor 0.025 0.025 0.03 roughness 0.95 } geometry Cylinder { radius 0.18 height 0.08 } } ] } ]
+        name "Roue gauche"
+        boundingObject Transform { rotation 0 0 1 1.5708 children [ Cylinder { radius 0.18 height 0.08 } ] }
+        physics Physics { mass 0.12 }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters { axis 1 0 0 anchor 0.34 0.0 0.28 }
+      device [ RotationalMotor { name "right wheel motor" maxTorque 4 } PositionSensor { name "right wheel sensor" } ]
+      endPoint Solid {
+        translation 0.34 0 0.28
+        children [ Transform { rotation 0 0 1 1.5708 children [ Shape { appearance PBRAppearance { baseColor 0.025 0.025 0.03 roughness 0.95 } geometry Cylinder { radius 0.18 height 0.08 } } ] } ]
+        name "Roue droite"
+        boundingObject Transform { rotation 0 0 1 1.5708 children [ Cylinder { radius 0.18 height 0.08 } ] }
+        physics Physics { mass 0.12 }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters { axis 1 0 0 anchor -0.34 0.0 -0.30 }
+      endPoint Solid {
+        translation -0.34 0 -0.30
+        children [ Transform { rotation 0 0 1 1.5708 children [ Shape { appearance PBRAppearance { baseColor 0.025 0.025 0.03 roughness 0.95 } geometry Cylinder { radius 0.18 height 0.08 } } ] } ]
+        name "Roue arrière gauche"
+        boundingObject Transform { rotation 0 0 1 1.5708 children [ Cylinder { radius 0.18 height 0.08 } ] }
+        physics Physics { mass 0.12 }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters { axis 1 0 0 anchor 0.34 0.0 -0.30 }
+      endPoint Solid {
+        translation 0.34 0 -0.30
+        children [ Transform { rotation 0 0 1 1.5708 children [ Shape { appearance PBRAppearance { baseColor 0.025 0.025 0.03 roughness 0.95 } geometry Cylinder { radius 0.18 height 0.08 } } ] } ]
+        name "Roue arrière droite"
+        boundingObject Transform { rotation 0 0 1 1.5708 children [ Cylinder { radius 0.18 height 0.08 } ] }
+        physics Physics { mass 0.12 }
+      }
+    }
+    DistanceSensor {
+      translation 0 0.09 -0.55
+      rotation 0 0.94 -0.342 1.5708
+      name "HC-SR04 (simulation)"
+      type "sonar"
+      lookupTable [ 0 0 0, 3 3 0 ]
+      numberOfRays 5
+      aperture 0.28
+      resolution 0.001
+    }
+    LED {
+      translation 0 0.17 0.05
+      name "LED alerte"
+      children [ Shape { appearance PBRAppearance { baseColor 0.15 0.02 0.02 emissiveColor 0.8 0 0 } geometry Sphere { radius 0.035 } } ]
+    }
+    Speaker {
+      translation 0.18 0.13 0.12
+      name "Buzzer"
+      maxSound 90
+    }
+  ]
+  boundingObject Box { size 0.62 0.16 0.92 }
+  physics Physics { mass 1.2 }
+}
+TexturedBackground { }
